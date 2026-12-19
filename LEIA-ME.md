@@ -9,7 +9,7 @@
 | `cad/gerar_forno.py` | modelo paramétrico: mude as medidas no topo e rode `python gerar_forno.py` |
 | `cad/saida/forno_v1_vistas_2D.dxf` | **AutoCAD 2D**: vista frontal, superior, lateral e cortes A-A e B-B, com cotas e carimbo |
 | `cad/saida/forno_v1_3D.dxf` | **AutoCAD 3D**: uma camada por grupo (CARCACA, CAMARA, ISOLAMENTO, RESISTENCIAS...). Use `3DORBIT` e o estilo visual "Realistic", e desligue camadas para ver por dentro. |
-| `cad/saida/forno_v1.step` | **STEP**: 1230 sólidos (tela haste por haste e todos os parafusos) com cor (abre em SolidWorks, Fusion 360, FreeCAD, Inventor, AutoCAD) |
+| `cad/saida/forno_v1.step` | **STEP**: 2463 sólidos (tela haste por haste, abas dobradas de 15 mm e todos os parafusos com corpo roscado, porca rebite ou arruela + autotravante) com cor (abre em SolidWorks, Fusion 360, FreeCAD, Inventor, AutoCAD) |
 | `cad/saida/WAY-MIO_v1_montagem_e_materiais.pdf` | **PDF de montagem e materiais**: 9 passos com imagem (peças novas em laranja) e os parafusos de cada passo, desenho 2D, vistas 3D, lista de peças, parafusos e compras. Gerado por `cad/gerar_pdf.py` |
 | `cad/saida/LISTA_DE_PARAFUSOS.md` | Todos os parafusos, porcas e porcas rebite (482 conjuntos, inox A2), com o lugar de cada um |
 | `visualizador/index.html` | **Modelo 3D interativo** (abre no navegador): esteira andando, tela touch funcionando, vista explodida, ver por dentro |
