@@ -24,7 +24,7 @@ LARANJA = (0.98, 0.52, 0.12)
 PASSOS = [
     ("Base: fundo da carcaça, pés e isolamento do fundo",
      r"^Pe regulavel|^Carcaca - fundo|^Isolamento - fundo|Fundo da carcaca|Pes regulaveis",
-     ["Antes de começar, coloque as **porcas rebite** em todas as chapas que vão recebê-las: broca de 7 mm para M5 e de 9 mm para M6. É bem mais fácil com a chapa solta.",
+     ["Toda junta é **chapa sobre aba dobrada de 15 mm**: o parafuso atravessa uma chapa e entra na porca rebite da aba da outra. Antes de começar, coloque as **porcas rebite** nas abas: broca de 7 mm para M5 e de 9 mm para M6. É bem mais fácil com a chapa solta.",
       "Vire o **fundo da carcaça** de cabeça para baixo (abas para baixo) e prenda os **4 pés reguláveis** pela flange de 4 furos (M6 com 2 arruelas e porca autotravante).",
       "Desvire o fundo e deite a **manta cerâmica de 50 mm** sobre ele. Use luvas, manga comprida e máscara PFF2: a fibra irrita a pele e não deve ser respirada."]),
     ("Câmara interna e túneis (caixa de cozimento)",
@@ -59,7 +59,7 @@ PASSOS = [
      ["Monte a **caixa do motor**: o fundo e os 4 lados, com as cantoneiras internas e M5. Prenda a **flange** (lado 1) no comando com 6 M6 e as **buchas de 20 mm**, e coloque a **mão-francesa** por baixo.",
       "Prenda o **NEMA 17 com redutor** na placa (4 M4, conforme a furação do redutor) e a placa no fundo da caixa pelos **rasgos** (4 M6).",
       "Coloque as **polias HTD 20T** (furo de 8 mm no redutor, furo de 20 mm no eixo), alinhadas com uma régua, e trave os parafusos sem cabeça M5.",
-      "Coloque a **correia HTD 280-5M-15** e deslize a placa do motor para baixo até a correia **ceder cerca de 5 mm** com o dedo no meio. Aperte os 4 M6 da placa.",
+      "O motor fica **na altura do eixo da esteira**, a 90 mm dele. Coloque a **correia HTD 280-5M-15** e deslize a placa do motor pelos **rasgos horizontais**, afastando-a do eixo, até a correia **ceder cerca de 5 mm** com o dedo no meio. Aperte os 4 M6 da placa.",
       "Feche a caixa com a **tampa removível** (4 parafusos recartilhados)."]),
     ("Caixa de comando e parte elétrica",
      r"^Comando -|Canal de bornes|Painel frontal|Tampa do comando|Fundo do comando|Trilho DIN|Dissipador|Aterramento|SSR|Ventilador|Tela touch|^Moldura|^Botao|^Base do botao|^Chave|^Sinaleiro|^Grelha|^Prensa",
@@ -90,6 +90,95 @@ def passo_de(texto):
         if re.search(PASSOS[i][1], texto):
             return i
     return 8
+
+
+def desenho_fixadores(png):
+    """Desenho tecnico das 4 juntas tipicas, em corte (rosca na convencao ISO 6410:
+    linha grossa no diametro externo, fina no diametro de raiz)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle, Polygon
+    P = {4: .7, 5: .8, 6: 1.0, 10: 1.5}
+    JUNTAS = [
+        dict(t="Chapa sobre aba + porca rebite\nISO 7380 M5 × 12 (aperto 3 N·m)", d=5, L=12, cab="abaulada", dk=9.5, k=2.75, s=3,
+             chapas=[1, 1], porca="rebite", rc=3.45, lc=13, rb=5, kb=1.0),
+        dict(t="Furo oblongo (câmara flutuante)\nDIN 933 M5 × 16 + arruela larga\n+ autotravante (encostar e voltar 1/4)", d=5, L=16, cab="sext", sw=8, k=3.5,
+             chapas=[1, 1], porca="sext", ra=7.5, ta=1.2, rs=4.62, hs=6.3, oblongo=True),
+        dict(t="Placa do motor / pés\nDIN 933 M6 × 16 + 2 arruelas\n+ autotravante (aperto 6 N·m)", d=6, L=16, cab="sext", sw=10, k=4,
+             chapas=[1, 1], porca="sext", ra=6, ta=1.6, rs=5.77, hs=8, arr_cima=True),
+        dict(t="Mancal UCFL204 no braço\nDIN 933 M10 × 35 + 2 arruelas\n+ autotravante (aperto 25 N·m)", d=10, L=35, cab="sext", sw=16, k=6.4,
+             chapas=[2, 11], porca="sext", ra=10, ta=2, rs=9.24, hs=12, arr_cima=True),
+    ]
+    fig, axs = plt.subplots(1, 4, figsize=(12.5, 6.2))
+    for ax, j in zip(axs, JUNTAS):
+        d, L, Pp = j["d"], j["L"], P[j["d"]]
+        rmin = d / 2 - .6134 * Pp
+        W = max(26, d * 4)
+        y = 0
+        # arruela sob a cabeca
+        if j.get("arr_cima"):
+            ax.add_patch(Rectangle((-j["ra"], 0), 2 * j["ra"], j["ta"], fc="#dfe3e8", ec="k", lw=.8, hatch="////"))
+            y0c = j["ta"]
+        else:
+            y0c = 0
+        # chapas em corte
+        for i, t in enumerate(j["chapas"]):
+            folga = d / 2 + (2.5 if j.get("oblongo") and i == 0 else .3)
+            for sx in (-1, 1):
+                ax.add_patch(Rectangle((sx * folga if sx > 0 else -W / 2, y - t), W / 2 - folga, t,
+                                       fc="#c9ccd1", ec="k", lw=.8, hatch="\\\\\\\\" if i % 2 else "////"))
+            y -= t
+            if i == 0 and j["porca"] == "rebite":
+                y -= j["kb"]                # a cabeca plana da porca rebite fica entre as chapas
+        g = -y
+        # cabeca
+        if j["cab"] == "abaulada":
+            import numpy as np
+            th = np.linspace(0, np.pi, 30)
+            pts = [(-j["dk"] / 2, y0c)] + [(-j["dk"] / 2 * np.cos(a), y0c + .35 + (j["k"] - .35) * np.sin(a)) for a in th] + [(j["dk"] / 2, y0c)]
+            ax.add_patch(Polygon(pts, fc="#e9ebee", ec="k", lw=1.3))
+            ax.plot([-j["s"] / 2, -j["s"] / 2, j["s"] / 2, j["s"] / 2], [y0c + j["k"], y0c + j["k"] - j["s"] * .75, y0c + j["k"] - j["s"] * .75, y0c + j["k"]], "k--", lw=.6)
+        else:
+            e = j["sw"] / .866
+            ax.add_patch(Rectangle((-e / 2, y0c), e, j["k"], fc="#e9ebee", ec="k", lw=1.3))
+            ax.plot([-e / 4, -e / 4], [y0c, y0c + j["k"]], "k-", lw=.6); ax.plot([e / 4, e / 4], [y0c, y0c + j["k"]], "k-", lw=.6)
+        # corpo + rosca
+        ax.add_patch(Rectangle((-d / 2, -L), d, L, fc="#f4f5f7", ec="k", lw=1.3))
+        ax.plot([-rmin, -rmin], [-L + Pp, 0], "k-", lw=.5); ax.plot([rmin, rmin], [-L + Pp, 0], "k-", lw=.5)
+        ax.plot([-d / 2, -rmin, rmin, d / 2], [-L + Pp * .6, -L, -L, -L + Pp * .6], "k-", lw=1.0)
+        # porca
+        if j["porca"] == "rebite":
+            rc, lc, rb, kb = j["rc"], j["lc"], j["rb"], j["kb"]
+            ya = -j["chapas"][0] - kb       # face da aba (a cabeca da porca fica entre as chapas)
+            rr = rc + 1.3
+            for sx in (-1, 1):
+                ax.add_patch(Polygon([(sx * d / 2, ya + kb), (sx * rb, ya + kb), (sx * rb, ya), (sx * rc, ya), (sx * rc, -g),
+                                      (sx * rr, -g - .9), (sx * rr, -g - 1.6), (sx * rc, -g - 2.8), (sx * rc, ya - lc),
+                                      (sx * d / 2, ya - lc)], fc="#b8bec7", ec="k", lw=1.0, hatch="xx"))
+            ax.annotate("porca rebite cabeça plana\n(tipo Tubtara®) M5:\nD 6,9 · L 13 · B 10 · K 1\nfuro 7 mm · chapa 0,5 a 2", (rr, -g - 1.2),
+                        (W / 2 + 4, ya - lc - 3), fontsize=6.5, ha="right", arrowprops=dict(arrowstyle="-", lw=.5))
+        else:
+            ra, ta, rs, hs = j["ra"], j["ta"], j["rs"], j["hs"]
+            ax.add_patch(Rectangle((-ra, -g - ta), 2 * ra, ta, fc="#dfe3e8", ec="k", lw=.8, hatch="////"))
+            e = rs * 2
+            ax.add_patch(Rectangle((-e / 2, -g - ta - hs * .72), e, hs * .72, fc="#e9ebee", ec="k", lw=1.2))
+            ax.add_patch(Rectangle((-e / 2 * .86, -g - ta - hs), e * .86, hs * .28, fc="#7fa6e6", ec="k", lw=.8))
+            ax.text(e / 2 + .6, -g - ta - hs * .86, "nylon", fontsize=6.5, va="center")
+        # cotas
+        xd = W / 2 + 1.5
+        ax.annotate("", (xd, 0), (xd, -L), arrowprops=dict(arrowstyle="<->", lw=.6))
+        ax.text(xd + .6, -L / 2, f"L = {L}", fontsize=7.5, rotation=90, va="center")
+        ax.annotate("", (-d / 2, -L - 2.2), (d / 2, -L - 2.2), arrowprops=dict(arrowstyle="<->", lw=.6))
+        ax.text(0, -L - 3.6, f"M{d} × {Pp:g}".replace(".", ","), fontsize=7.5, ha="center", va="top")
+        ax.text(-W / 2, 0.4, "chapa 1 mm" if j["chapas"][0] == 1 else "braço 2 mm", fontsize=6.5)
+        ax.set_title(j["t"], fontsize=8.5, loc="left")
+        ax.set_aspect("equal"); ax.axis("off")
+        ax.set_xlim(-W / 2 - 1, W / 2 + 5); ax.set_ylim(-max(L, g + 20) - 7, 12)
+    fig.suptitle("Juntas parafusadas típicas, em corte (tudo em inox A2; rosca métrica grossa ISO 261)", fontsize=11, x=.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(png, dpi=170)
+    plt.close(fig)
 
 
 def md(texto):
@@ -163,6 +252,16 @@ def main():
         H.append(f"""<section class="passo"><h2><span>Passo {k + 1}</span> {tit}</h2>
 <img src="{rel(imgs[k])}" alt="Passo {k + 1}"><ol>{lis}</ol>{tab}</section>""")
 
+    png_fix = os.path.join(PASTA_IMG, "juntas_parafusadas.png")
+    desenho_fixadores(png_fix)
+    H.append(f"""<section class="paisagem"><h2>Parafusos e roscas: as 4 juntas típicas</h2>
+<img src="{rel(png_fix)}" alt="Juntas parafusadas">
+<table class="lista"><tr><th>Rosca</th><th>Passo</th><th>Chave</th><th>Onde</th><th>Aperto recomendado (inox A2-70, com antigripante)</th></tr>
+<tr><td>M4</td><td>0,7</td><td>Allen 3</td><td>redutor, SSR, ventilador</td><td>2 N·m</td></tr>
+<tr><td>M5</td><td>0,8</td><td>Allen 3 (ISO 7380) / boca 8</td><td>chapas, em porca rebite</td><td>3 N·m (mais que isso gira a porca rebite na chapa de 1 mm)</td></tr>
+<tr><td>M6</td><td>1,0</td><td>Allen 4 / boca 10</td><td>braços, motor, pés, tampa ventilada</td><td>5 N·m em porca rebite; 6 N·m com autotravante</td></tr>
+<tr><td>M10</td><td>1,5</td><td>boca 16</td><td>mancais e esticador</td><td>25 N·m</td></tr></table>
+</section>""")
     H.append("""<section class="paisagem"><h2>Desenho 2D: vistas, cortes e cotas</h2>
 <img src="forno_v1_vistas_2D.png" alt="Vistas 2D"></section>""")
     H.append("""<section><h2>Vistas 3D</h2>

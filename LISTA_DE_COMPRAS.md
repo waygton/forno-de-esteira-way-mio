@@ -108,8 +108,8 @@
 | # | Item | Especificação | Qtd | Onde comprar |
 |---|---|---|---|---|
 | 8.1 | **Chapa inox 304, 1 mm** | 1000 × 2000 mm. Melhor ainda: mande **cortar a laser e dobrar** a partir dos nossos DXF de planificação, que é o próximo passo. | 4 a 5 chapas | Brasil (serviço de corte a laser) |
-| 8.2 | **Porca rebite M5 inox** (rivnut) | para chapa de 0,5 a 3 mm, broca de 7 mm | **320** (294 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-M5-rivet-nut-stainless.html) |
-| 8.2b | **Porca rebite M6 inox** | broca de 9 mm (braços, caixa do motor, tampa ventilada, manípulos) | **25** (22 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-M6-rivet-nut-stainless.html) |
+| 8.2 | **Porca rebite M5 inox** (rivnut, porca de rebite cego, tipo Tubtara®), **cabeça plana** | D 6,9 × L 13 mm, cabeça 10 × 1 mm, chapa de 0,5 a 2 mm, **broca de 7 mm**. Kit de referência com as medidas: [Temu, kit M4 a M12](https://www.temu.com/ch/-40-stuck--m4-m5-m6-m8-m10-m12-flachkopf-nuss-einschlagnut-einschlagnuss-g-601099807348428.html), mas tem só 40 peças misturadas e pode não ser inox: **compre M5 inox 304 em pacote de 100** | **320** (294 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-M5-rivet-nut-stainless.html) |
+| 8.2b | **Porca rebite M6 inox** (tipo Tubtara®), cabeça plana | D 8,9 × L 15 mm, cabeça 12,5 × 1,3 mm, chapa de 0,8 a 3 mm, broca de 9 mm (braços, caixa do motor, tampa ventilada, manípulos) | **25** (22 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-M6-rivet-nut-stainless.html) |
 | 8.3 | Rebitadeira de porca rebite | manual, M3 a M8 | 1 | [busca](https://www.aliexpress.com/w/wholesale-rivet-nut-tool.html) |
 | 8.4 | **Parafuso Allen abaulado M5 × 12 inox A2** | ISO 7380 (carcaça, painéis, comando, caixa do motor, proteções dos mancais) | **285** (258 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-ISO7380-M5-stainless.html) |
 | 8.4b | Parafuso escareado M5 × 12 inox A2 | ISO 10642 (onde a cabeça não pode aparecer) | 32 | [busca](https://www.aliexpress.com/w/wholesale-ISO10642-M5-stainless.html) |
