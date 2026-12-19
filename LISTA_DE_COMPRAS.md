@@ -108,19 +108,20 @@
 | # | Item | Especificação | Qtd | Onde comprar |
 |---|---|---|---|---|
 | 8.1 | **Chapa inox 304, 1 mm** | 1000 × 2000 mm. Melhor ainda: mande **cortar a laser e dobrar** a partir dos nossos DXF de planificação, que é o próximo passo. | 4 a 5 chapas | Brasil (serviço de corte a laser) |
-| 8.2 | **Porca rebite M5 inox** (rivnut) | para chapa de 0,5 a 3 mm, broca de 7 mm | **250** (222 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-M5-rivet-nut-stainless.html) |
+| 8.2 | **Porca rebite M5 inox** (rivnut) | para chapa de 0,5 a 3 mm, broca de 7 mm | **320** (294 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-M5-rivet-nut-stainless.html) |
 | 8.2b | **Porca rebite M6 inox** | broca de 9 mm (braços, caixa do motor, tampa ventilada, manípulos) | **25** (22 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-M6-rivet-nut-stainless.html) |
 | 8.3 | Rebitadeira de porca rebite | manual, M3 a M8 | 1 | [busca](https://www.aliexpress.com/w/wholesale-rivet-nut-tool.html) |
-| 8.4 | **Parafuso Allen abaulado M5 × 12 inox A2** | ISO 7380 (carcaça, painéis, comando, caixa do motor) | **240** (218 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-ISO7380-M5-stainless.html) |
-| 8.4b | Parafuso escareado M5 × 12 inox A2 | ISO 10642 (onde a cabeça não pode aparecer) | 15 | [busca](https://www.aliexpress.com/w/wholesale-ISO10642-M5-stainless.html) |
+| 8.4 | **Parafuso Allen abaulado M5 × 12 inox A2** | ISO 7380 (carcaça, painéis, comando, caixa do motor, proteções dos mancais) | **285** (258 + reserva) | [busca](https://www.aliexpress.com/w/wholesale-ISO7380-M5-stainless.html) |
+| 8.4b | Parafuso escareado M5 × 12 inox A2 | ISO 10642 (onde a cabeça não pode aparecer) | 32 | [busca](https://www.aliexpress.com/w/wholesale-ISO10642-M5-stainless.html) |
 | 8.4c | Parafuso sextavado M5 × 16 inox A2 + arruela larga + porca autotravante | furos oblongos da câmara flutuante | 40 | Brasil |
 | 8.4d | Parafuso Allen cilíndrico M5 × 12 inox (DIN 912) + arruela de pressão | redutor na placa do motor | 4 | Brasil |
-| 8.4e | Parafuso recartilhado M5 × 12 inox | tampa da caixa do motor (abre sem ferramenta) | 4 | [busca](https://www.aliexpress.com/w/wholesale-knurled-thumb-screw-M5-stainless.html) |
+| 8.4e | Parafuso recartilhado M5 × 12 inox | tampas da caixa do motor e das 4 proteções dos mancais (abrem sem ferramenta) | 22 | [busca](https://www.aliexpress.com/w/wholesale-knurled-thumb-screw-M5-stainless.html) |
 | 8.5 | **Parafuso M6 inox A2** | 8 × M6×16 ISO 7380; 38 × M6×16 sextavado (DIN 933) com 2 arruelas e porca autotravante; 6 × M6×30 sextavado; 4 × M6×40 ISO 7380; mais 10 porcas autotravantes M6 para as barras de apoio | 56 + reserva | Brasil |
 | 8.5b | Bucha espaçadora inox Ø 10 × 20 mm, furo de 6,5 mm | flange da caixa do motor no comando | 6 | Brasil (torneiro) |
 | 8.5c | Parafuso sextavado M10 × 35 inox + 2 arruelas + porca autotravante | mancais UCFL204 (o furo do mancal é de 12 mm, por isso M10) | 8 | Brasil |
 | 8.5d | Parafusos sem cabeça inox | 6 × M6×8 (engrenagens) e 4 × M5×8 (polias), DIN 916 | 10 | Brasil |
 | 8.5e | **Braços de suporte dos eixos** | inox 2 mm, em L, 4 peças (seguram os mancais fora da câmara) | 4 | corte a laser e dobra, junto com as chapas |
+| 8.5f | **Proteções dos mancais** (4 caixas) | inox 1 mm: fundo, paredes, ponta com veneziana e tampa removível; cobrem braços, mancais e esticador (NR-12) | 4 | corte a laser e dobra, junto com as chapas |
 
 A lista completa, com a quantidade e o lugar de cada parafuso, é gerada junto com o modelo: [cad/saida/LISTA_DE_PARAFUSOS.md](cad/saida/LISTA_DE_PARAFUSOS.md).
 

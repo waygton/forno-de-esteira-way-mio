@@ -9,8 +9,8 @@
 | `cad/gerar_forno.py` | modelo paramétrico: mude as medidas no topo e rode `python gerar_forno.py` |
 | `cad/saida/forno_v1_vistas_2D.dxf` | **AutoCAD 2D**: vista frontal, superior, lateral e cortes A-A e B-B, com cotas e carimbo |
 | `cad/saida/forno_v1_3D.dxf` | **AutoCAD 3D**: uma camada por grupo (CARCACA, CAMARA, ISOLAMENTO, RESISTENCIAS...). Use `3DORBIT` e o estilo visual "Realistic", e desligue camadas para ver por dentro. |
-| `cad/saida/forno_v1.step` | **STEP**: 1152 sólidos (tela haste por haste e todos os parafusos) com cor (abre em SolidWorks, Fusion 360, FreeCAD, Inventor, AutoCAD) |
-| `cad/saida/LISTA_DE_PARAFUSOS.md` | Todos os parafusos, porcas e porcas rebite (410 conjuntos, inox A2), com o lugar de cada um |
+| `cad/saida/forno_v1.step` | **STEP**: 1212 sólidos (tela haste por haste e todos os parafusos) com cor (abre em SolidWorks, Fusion 360, FreeCAD, Inventor, AutoCAD) |
+| `cad/saida/LISTA_DE_PARAFUSOS.md` | Todos os parafusos, porcas e porcas rebite (482 conjuntos, inox A2), com o lugar de cada um |
 | `visualizador/index.html` | **Modelo 3D interativo** (abre no navegador): esteira andando, tela touch funcionando, vista explodida, ver por dentro |
 | `cad/saida/forno_v1_completo.stl` | 3D para abrir com dois cliques no **Visualizador 3D do Windows** |
 | `cad/saida/forno_v1_interno.stl` | 3D sem a carcaça, mostrando as resistências, a esteira e a câmara |
