@@ -104,24 +104,29 @@ Chapas: inox AISI 304, 1 mm. As medidas são da peça **acabada**, sem dobras e 
 
 | Qtd | Peça | Medidas (mm) | Observação |
 |---|---|---|---|
-| 1 | Motor de passo NEMA 23 (57 x 57 x 56) | 57 × 57 × 56 |  |
-| 1 | Redutor planetario 10:1 NEMA 23 | Ø 58 × 48 |  |
-| 1 | Eixo de saida do redutor d14 | Ø 14 × 21 |  |
+| 1 | Motor de passo NEMA 17 (42 x 42 x 48) 17HS19-1684S | 48 × 42.3 × 42.3 |  |
+| 1 | Redutor planetario 10:1 NEMA 17 (41 mm, HG10) | 44 × 41 × 41 |  |
+| 1 | Eixo de saida do redutor d8 | Ø 8 × 21 |  |
 | 1 | Polia HTD 5M 20 dentes (motor) | Ø 32 × 15 |  |
 | 1 | Polia HTD 5M 20 dentes (eixo) | Ø 32 × 15 |  |
 | 1 | Correia sincronizada HTD 280-5M-15 | 88.5 × 14 × 13 |  |
+
+## PROTECOES: Caixas inox 1 mm (comando, motor, protecoes)
+
+| Qtd | Peça | Medidas (mm) | Observação |
+|---|---|---|---|
 | 1 | Placa de fixacao do motor (rasgos p/ tensao) | 90 × 82.5 (chapa 1) | chapa inox 304 |
 | 1 | Placa de fixacao do motor - aba de base | 90 × 61 (chapa 1) | chapa inox 304 |
 | 2 | Reforco da placa do motor (mao-francesa) | 60 × 58 (chapa 1) | chapa inox 304 |
+| 1 | Comando - painel frontal | 762 × 371 (chapa 1) | chapa inox 304 |
+| 1 | Comando - tampa | 762 × 130 (chapa 1) | chapa inox 304 |
+| 1 | Comando - fundo | 762 × 130 (chapa 1) | chapa inox 304 |
+| 2 | Comando - lateral | 371 × 130 (chapa 1) | chapa inox 304 |
 
 ## COMANDO: Painel e componentes
 
 | Qtd | Peça | Medidas (mm) | Observação |
 |---|---|---|---|
-| 1 | Comando - painel frontal | 762 × 371 (chapa 1) | chapa inox 304 |
-| 1 | Comando - tampa | 762 × 130 (chapa 1) | chapa inox 304 |
-| 1 | Comando - fundo | 762 × 130 (chapa 1) | chapa inox 304 |
-| 2 | Comando - lateral | 371 × 130 (chapa 1) | chapa inox 304 |
 | 1 | Moldura da tela (inox, recorte 165x100) | 210 × 125 × 2 |  |
 | 1 | Tela touch 7 pol. ESP32-S3 800x480 (controle e temperatura) | 180 × 105 × 5 |  |
 | 1 | Botao de emergencia (cogumelo, trava) | Ø 40 × 30 |  |
@@ -167,7 +172,7 @@ Chapas: inox AISI 304, 1 mm. As medidas são da peça **acabada**, sem dobras e 
 | 1 | Grelha de protecao do ventilador | 120 × 120 × 2 |  |
 | 1 | Grelha de saida de ar (comando) | 100 × 60 × 2 |  |
 
-## MOTOR: Motor de passo e correia
+## PROTECOES: Caixas inox 1 mm (comando, motor, protecoes)
 
 | Qtd | Peça | Medidas (mm) | Observação |
 |---|---|---|---|
@@ -186,7 +191,6 @@ Chapas: inox AISI 304, 1 mm. As medidas são da peça **acabada**, sem dobras e 
 | Qtd | Peça | Medidas (mm) | Observação |
 |---|---|---|---|
 | 1 | Prensa-cabo PG21 | Ø 28 × 25 |  |
-| 1 | Cabo PP 3 x 6 mm2 (2F+T) | Ø 16 × 300 |  |
 
 ## PES: Pes regulaveis
 
@@ -201,6 +205,11 @@ Chapas: inox AISI 304, 1 mm. As medidas são da peça **acabada**, sem dobras e 
 | 2 | Braco de suporte do eixo entrada (eixo livre) (inox 2 mm, furo do mancal) | 393 × 70 (chapa 2) | chapa inox 304 |
 | 4 | Braco de suporte do eixo - aba na cabeceira | 70 × 24 (chapa 1) | chapa inox 304 |
 | 2 | Braco de suporte do eixo saida (tracao) (inox 2 mm, furo do mancal) | 368 × 70 (chapa 2) | chapa inox 304 |
+
+## PROTECOES: Caixas inox 1 mm (comando, motor, protecoes)
+
+| Qtd | Peça | Medidas (mm) | Observação |
+|---|---|---|---|
 | 1 | Protecao do mancal entrada frente - fundo | 418 × 40 (chapa 1) | chapa inox 304 |
 | 1 | Protecao do mancal entrada frente - tampa removivel | 418 × 40 (chapa 1) | chapa inox 304 |
 | 1 | Protecao do mancal entrada frente - parede interna (furo do eixo d30) | 418 × 85 (chapa 1) | chapa inox 304 |
@@ -228,7 +237,7 @@ Chapas: inox AISI 304, 1 mm. As medidas são da peça **acabada**, sem dobras e 
 |---|---|---|---|
 | 2 | Coifa defletora - aba de fixacao | 600 × 15 (chapa 1) | chapa inox 304 |
 
-## MOTOR: Motor de passo e correia
+## PROTECOES: Caixas inox 1 mm (comando, motor, protecoes)
 
 | Qtd | Peça | Medidas (mm) | Observação |
 |---|---|---|---|
@@ -257,15 +266,14 @@ Cada linha é um conjunto: o parafuso **e** o que vai com ele (porca rebite, arr
 | 6 | Parafuso sem cabeca M6x8 DIN 916 inox (trava da engrenagem no eixo) | Engrenagens da tela (6) |
 | 2 | Porca M8 inox (rosca do termopar tipo K) | Termopares teto e fundo (2) |
 | 6 | Parafuso M6x30 DIN 933 inox A2 + arruela + porca rebite M6 | Flange da caixa do motor no comando (com bucha) (6) |
-| 4 | Parafuso M5x12 DIN 912 inox A2 + arruela de pressao | Redutor planetario na placa do motor (4) |
+| 4 | Parafuso M4x10 DIN 912 inox A2 + arruela de pressao (rosca do redutor NEMA 17; conferir furacao) | Redutor planetario na placa do motor (4) |
 | 4 | Parafuso M5x8 sem cabeca DIN 916 inox (trava da polia) | Polias HTD (4) |
-| 4 | M4x10 (vem com o redutor) - motor NEMA 23 no redutor | Motor de passo (4) |
 | 4 | M4x10 inox + porca (furo do SSR-40DA e de 4,5 mm) | SSR no dissipador (4) |
 | 4 | M4x35 inox + porca (furo do ventilador 120 mm e de 4,3 mm) | Ventilador do comando (4) |
 | 4 | M3x8 inox + espacador M3x10 (furos da placa da tela 7 pol.) | Tela touch na moldura (4) |
 | 32 | Porca do terminal da resistencia (vem com a resistencia) | Resistencias: passagem na parede (32) |
 
-**Total: 482 conjuntos.**
+**Total: 478 conjuntos.**
 
 Resumo das porcas para comprar:
 

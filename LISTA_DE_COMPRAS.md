@@ -22,18 +22,18 @@
 
 | # | Item | Especificação | Qtd | Onde comprar | US$ (est.) |
 |---|---|---|---|---|---|
-| 2.1 | **Motor de passo NEMA 23** | 1,2 a 1,9 N·m, 2,8 a 4 A | 1 | [busca](https://www.aliexpress.com/w/wholesale-nema23-stepper-motor.html) | 15 a 25 |
-| 2.2 | **Redutor planetário 10:1 para NEMA 23** | entrada compatível com o eixo do motor, saída de Ø 14 mm | 1 | [busca](https://www.aliexpress.com/w/wholesale-nema23-planetary-gearbox-10-1.html). Existe kit de motor com redutor (cerca de US$ 75 a 84 na StepperOnline). | 47 a 67 |
-| 2.3 | **Driver de passo DM542** (ou DM542T) | 24 a 50 VDC, até 4,2 A | 1 | [busca](https://www.aliexpress.com/w/wholesale-DM542-stepper-driver.html). Kit de motor e driver custa cerca de US$ 26 a 46. | 15 |
-| 2.4 | Polia HTD 5M de 20 dentes, largura 15 mm | furo de 14 mm (no redutor) | 1 | [busca](https://www.aliexpress.com/w/wholesale-HTD5M-pulley-20T-15mm.html) | 5 |
+| 2.1 | **Motor de passo NEMA 17 com redutor planetário 10:1 integrado** (menor e mais barato que o NEMA 23) | **StepperOnline 17HS19-1684S-HG10**: motor de 42 × 42 × 48 mm, 1,68 A, redutor de 41 mm, até 3,5 N·m na saída (a esteira pede cerca de 0,4 N·m; com folga de 3 vezes, 1,1 N·m) | 1 | [StepperOnline](https://www.omc-stepperonline.com/nema-17-stepper-motor-l-48mm-gear-ratio-10-1-high-precision-planetary-gearbox-17hs19-1684s-hg10) ou [busca AliExpress](https://www.aliexpress.com/w/wholesale-nema17-planetary-gearbox-10-1.html) | 35 a 55 |
+| 2.2 | ~~Redutor separado~~ | **não precisa**: já vem no motor do item 2.1 | 0 | n/d | 0 |
+| 2.3 | **Driver de passo DM320T** (ou TMC2209, mais silencioso) | 18 a 30 VDC, até 2 A. O DM542 também serve, regulado em 1,7 A. | 1 | [busca](https://www.aliexpress.com/w/wholesale-DM320T-stepper-driver.html) | 10 a 15 |
+| 2.4 | Polia HTD 5M de 20 dentes, largura 15 mm | **furo de 8 mm** (saída do redutor do NEMA 17) | 1 | [busca](https://www.aliexpress.com/w/wholesale-HTD5M-pulley-20T-8mm-bore.html) | 5 |
 | 2.5 | Polia HTD 5M de 20 dentes, largura 15 mm | furo de 20 mm (no eixo da esteira) | 1 | idem | 5 |
 | 2.6 | **Correia sincronizada HTD 280-5M-15** | 56 dentes, 15 mm (relação 1:1) | 2 (1 de reserva) | [busca](https://www.aliexpress.com/w/wholesale-HTD-280-5M-15.html) | 3 cada |
 
 **Faixa de velocidade calculada:**
 - Engrenagem de Ø 46 mm, câmara de 700 mm.
 - Com 1 minuto de forno, a esteira anda a 11,7 mm/s e o eixo gira a 4,85 rpm. Com 15 minutos, anda a 0,78 mm/s e o eixo gira a 0,32 rpm.
-- Com o redutor de 10:1, o motor trabalha entre **3,2 e 48 rpm**, que é uma faixa suave para motor de passo.
-- **Torque:** a esteira precisa de menos de 1 N·m. Com o redutor, sobra mais de 15 vezes a força necessária.
+- Com o redutor de 10:1 que já vem no NEMA 17, o motor trabalha entre **3,3 e 50 rpm**, que é uma faixa suave para motor de passo.
+- **Torque:** a esteira precisa de cerca de 0,4 N·m (tela de 4 kg, 3 pizzas, atrito de 0,3, engrenagem de Ø 46). O NEMA 17 com redutor 10:1 entrega até 3,5 N·m, ou seja, sobra força com folga. O forno original (EDGAT) também usa um motor de passo pequeno.
 
 ## 3. Aquecimento
 
@@ -74,7 +74,7 @@
 | 5.6 | Chave geral rotativa | 2 polos, 40 A | 1 | [busca](https://www.aliexpress.com/w/wholesale-rotary-cam-switch-40A-2-pole.html) | 8 |
 | 5.6b | Sinaleiros LED 22 mm, 220 V | verde (ligado) e laranja (aquecendo) | 2 | [busca](https://www.aliexpress.com/w/wholesale-22mm-indicator-light-220V.html) | 1 cada |
 | 5.7 | Chave de inversão do sentido da esteira (**opcional**: o sentido agora é escolhido na tela) | 22 mm, 2 posições | 0 ou 1 | [busca](https://www.aliexpress.com/w/wholesale-22mm-selector-switch-2-position.html) | 2 |
-| 5.8 | Fonte 24 V, 5 A (para o motor) | chaveada, para trilho DIN | 1 | [busca](https://www.aliexpress.com/w/wholesale-24V-5A-DIN-rail-power-supply.html) | 12 |
+| 5.8 | Fonte 24 V, 3 A (para o motor) | chaveada, para trilho DIN | 1 | [busca](https://www.aliexpress.com/w/wholesale-24V-5A-DIN-rail-power-supply.html) | 12 |
 | 5.9 | Porta-fusível com fusível | 2 A (comando) e 6 A (fonte) | 3 | Brasil | 5 |
 | 5.10 | Bornes cerâmicos | para as resistências, 4 a 6 mm² | 8 | [busca](https://www.aliexpress.com/w/wholesale-ceramic-terminal-block-high-temperature.html) | 1 cada |
 | 5.11 | Bornes de trilho DIN e trilho | 6 mm² (força) e 2,5 mm² (comando) | 1 kit | Brasil | 10 |

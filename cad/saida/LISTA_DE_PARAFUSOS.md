@@ -22,15 +22,14 @@ Cada linha é um conjunto: o parafuso **e** o que vai com ele (porca rebite, arr
 | 6 | Parafuso sem cabeca M6x8 DIN 916 inox (trava da engrenagem no eixo) | Engrenagens da tela (6) |
 | 2 | Porca M8 inox (rosca do termopar tipo K) | Termopares teto e fundo (2) |
 | 6 | Parafuso M6x30 DIN 933 inox A2 + arruela + porca rebite M6 | Flange da caixa do motor no comando (com bucha) (6) |
-| 4 | Parafuso M5x12 DIN 912 inox A2 + arruela de pressao | Redutor planetario na placa do motor (4) |
+| 4 | Parafuso M4x10 DIN 912 inox A2 + arruela de pressao (rosca do redutor NEMA 17; conferir furacao) | Redutor planetario na placa do motor (4) |
 | 4 | Parafuso M5x8 sem cabeca DIN 916 inox (trava da polia) | Polias HTD (4) |
-| 4 | M4x10 (vem com o redutor) - motor NEMA 23 no redutor | Motor de passo (4) |
 | 4 | M4x10 inox + porca (furo do SSR-40DA e de 4,5 mm) | SSR no dissipador (4) |
 | 4 | M4x35 inox + porca (furo do ventilador 120 mm e de 4,3 mm) | Ventilador do comando (4) |
 | 4 | M3x8 inox + espacador M3x10 (furos da placa da tela 7 pol.) | Tela touch na moldura (4) |
 | 32 | Porca do terminal da resistencia (vem com a resistencia) | Resistencias: passagem na parede (32) |
 
-**Total: 482 conjuntos.**
+**Total: 478 conjuntos.**
 
 Resumo das porcas para comprar:
 

@@ -6,6 +6,7 @@ Forno de esteira em inox 304 de 1 mm, montagem parafusada. Esteira flat-flex de 
 
 ![Vista externa](cad/saida/forno_v1_3D_externo.png)
 
+- **[PDF de montagem e materiais](cad/saida/WAY-MIO_v1_montagem_e_materiais.pdf)**: passo a passo com imagens, parafusos de cada passo e todas as listas
 - [LEIA-ME.md](LEIA-ME.md): guia dos arquivos
 - [PREMISSAS_v1.md](PREMISSAS_v1.md): decisões e cálculos
 - [LISTA_DE_COMPRAS.md](LISTA_DE_COMPRAS.md): o que comprar, com links do AliExpress
@@ -19,6 +20,7 @@ Tudo em `cad/saida` e o `visualizador/index.html` são gerados por um único scr
 cd cad
 pip install ezdxf numpy matplotlib pillow
 python gerar_forno.py
+python gerar_pdf.py      # PDF de montagem (usa o Microsoft Edge; pip install markdown)
 ```
 
 Projeto preliminar, medidas em mm.

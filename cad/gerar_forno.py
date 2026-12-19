@@ -65,6 +65,7 @@ Y_TRAS = YO + CANAL_TRAS         # 371
 CAMADAS = OrderedDict([
     # nome: (cor ACI, rgb, descricao)
     ("CARCACA",      (9,   (0.78, 0.80, 0.83), "Carcaca externa inox 1 mm")),
+    ("PROTECOES",    (9,   (0.80, 0.82, 0.86), "Caixas inox 1 mm (comando, motor, protecoes)")),
     ("CAMARA",       (8,   (0.62, 0.63, 0.66), "Camara interna inox 1 mm")),
     ("ISOLAMENTO",   (2,   (0.96, 0.86, 0.45), "Manta ceramica 50 mm")),
     ("RESISTENCIAS", (30,  (0.95, 0.40, 0.10), "Resistencias tubulares")),
@@ -123,7 +124,8 @@ CABECA = {  # raio, altura da cabeca, lados
     "M5c": (4.25, 5.0, 10),    # DIN 912 M5 (cilindrica)
     "M6h": (5.0, 4.0, 6),      # DIN 933 M6 (sextavada)
     "M10": (8.5, 6.4, 6),      # DIN 933 M10 (sextavada)
-    "M5r": (8.0, 6.0, 14),     # parafuso recartilhado M5 (aperto a mao)
+    "M5r": (8.0, 6.0, 14),
+    "M4c": (3.5, 4.0, 10),     # DIN 912 M4     # parafuso recartilhado M5 (aperto a mao)
 }
 
 
@@ -138,6 +140,7 @@ def parafuso(spec, local, eixo, c1, c2, face, sentido, tam="M5", corte=False):
     """Desenha a cabeca do parafuso apoiada na face (coordenada no eixo) e voltada para 'sentido' (+1/-1)."""
     r, k, lados = CABECA[tam]
     cilindro(spec, "FIXACAO", eixo, c1, c2, r, face, face + sentido * k, lados, corte=corte, vis="3d")
+    PECAS[-1]["local"] = local
     fixador(spec, local)
 
 
@@ -306,25 +309,28 @@ def montar_modelo():
     xm = X_ESTEIRA - 15          # eixo do motor (X)
     zm = 138.5                   # eixo do motor (Z)
     Y_PLACA = -351.0             # placa de fixacao do motor (face do redutor)
-    caixa("Motor de passo NEMA 23 (57 x 57 x 56)", "MOTOR", xm - 28.5, xm + 28.5, Y_PLACA - 49 - 56, Y_PLACA - 49, zm - 28.5, zm + 28.5)
-    cilindro("Redutor planetario 10:1 NEMA 23", "MOTOR", "y", xm, zm, 29, Y_PLACA - 49, Y_PLACA - 1, 16)
-    cilindro("Eixo de saida do redutor d14", "MOTOR", "y", xm, zm, 7, Y_PLACA, -330, 12)
+    # NEMA 17 com redutor planetario 10:1 integrado (StepperOnline 17HS19-1684S-HG10):
+    # motor 42,3 x 42,3 x 48, redutor de 41 mm, saida d8. Torque util ~3,5 N.m (a esteira pede ~1,1 com folga)
+    RED = 45.0                   # comprimento do redutor (conferir no desenho do fornecedor)
+    caixa("Motor de passo NEMA 17 (42 x 42 x 48) 17HS19-1684S", "MOTOR", xm - 21.15, xm + 21.15, Y_PLACA - RED - 48, Y_PLACA - RED, zm - 21.15, zm + 21.15)
+    caixa("Redutor planetario 10:1 NEMA 17 (41 mm, HG10)", "MOTOR", xm - 20.5, xm + 20.5, Y_PLACA - RED, Y_PLACA - 1, zm - 20.5, zm + 20.5)
+    cilindro("Eixo de saida do redutor d8", "MOTOR", "y", xm, zm, 4, Y_PLACA, -330, 12)
     cilindro("Polia HTD 5M 20 dentes (motor)", "MOTOR", "y", xm, zm, 16, -345, -330, 20)
     cilindro("Polia HTD 5M 20 dentes (eixo)", "MOTOR", "y", X_ESTEIRA, z_eixo, 16, -345, -330, 20)
     caixa("Correia sincronizada HTD 280-5M-15", "MOTOR", xm - 7, xm + 7, -344, -331, zm, z_eixo)
     # placa do motor: vertical, com 4 rasgos verticais (tensiona a correia deslizando o motor) e aba de base
-    caixa("Placa de fixacao do motor (rasgos p/ tensao)", "MOTOR", xm - 45, xm + 45, Y_PLACA - 1, Y_PLACA, H_PE + 1, zm + 45, chapa=True)
-    caixa("Placa de fixacao do motor - aba de base", "MOTOR", xm - 45, xm + 45, Y_PLACA - 61, Y_PLACA, H_PE + 1, H_PE + 2, chapa=True)
-    caixa("Reforco da placa do motor (mao-francesa)", "MOTOR", xm - 45, xm - 44, Y_PLACA - 60, Y_PLACA, H_PE + 2, H_PE + 60, chapa=True)
-    caixa("Reforco da placa do motor (mao-francesa)", "MOTOR", xm + 44, xm + 45, Y_PLACA - 60, Y_PLACA, H_PE + 2, H_PE + 60, chapa=True)
+    caixa("Placa de fixacao do motor (rasgos p/ tensao)", "PROTECOES", xm - 45, xm + 45, Y_PLACA - 1, Y_PLACA, H_PE + 1, zm + 45, chapa=True)
+    caixa("Placa de fixacao do motor - aba de base", "PROTECOES", xm - 45, xm + 45, Y_PLACA - 61, Y_PLACA, H_PE + 1, H_PE + 2, chapa=True)
+    caixa("Reforco da placa do motor (mao-francesa)", "PROTECOES", xm - 45, xm - 44, Y_PLACA - 60, Y_PLACA, H_PE + 2, H_PE + 60, chapa=True)
+    caixa("Reforco da placa do motor (mao-francesa)", "PROTECOES", xm + 44, xm + 45, Y_PLACA - 60, Y_PLACA, H_PE + 2, H_PE + 60, chapa=True)
 
     # ---------------- caixa de comando (frente) ----------------
     xc = XO - 20
-    caixa("Comando - painel frontal", "COMANDO", -xc, xc, Y_FRENTE, Y_FRENTE + T, H_PE, Z_TOPO, chapa=True, corte=True)
-    caixa("Comando - tampa", "COMANDO", -xc, xc, Y_FRENTE, -YO, Z_TOPO - T, Z_TOPO, chapa=True, corte=True)
-    caixa("Comando - fundo", "COMANDO", -xc, xc, Y_FRENTE, -YO, H_PE, H_PE + T, chapa=True, corte=True)
+    caixa("Comando - painel frontal", "PROTECOES", -xc, xc, Y_FRENTE, Y_FRENTE + T, H_PE, Z_TOPO, chapa=True, corte=True)
+    caixa("Comando - tampa", "PROTECOES", -xc, xc, Y_FRENTE, -YO, Z_TOPO - T, Z_TOPO, chapa=True, corte=True)
+    caixa("Comando - fundo", "PROTECOES", -xc, xc, Y_FRENTE, -YO, H_PE, H_PE + T, chapa=True, corte=True)
     for s in (-1, 1):
-        caixa("Comando - lateral", "COMANDO", s * (xc - T), s * xc, Y_FRENTE, -YO, H_PE, Z_TOPO, chapa=True, corte=True)
+        caixa("Comando - lateral", "PROTECOES", s * (xc - T), s * xc, Y_FRENTE, -YO, H_PE, Z_TOPO, chapa=True, corte=True)
     yf = Y_FRENTE
     # tela touch 7" (ESP32-S3, 800x480): controla teto, fundo, tempo da esteira, sentido e receitas
     caixa("Moldura da tela (inox, recorte 165x100)", "COMANDO", -215, -5, yf - 2, yf, 325, 450, corte=True)
@@ -371,25 +377,27 @@ def montar_modelo():
     CX0, CX1 = XO + 1, X_ESTEIRA + 50          # 402 .. 765
     CY0, CY1 = Y_FRENTE, -321.0                # alinhada com a frente da caixa de comando
     CZ0, CZ1 = H_PE, z_eixo + 35               # 100 .. 262
-    caixa("Caixa do motor - fundo (apoio)", "MOTOR", CX0, CX1, CY0, CY1, CZ0, CZ0 + T, chapa=True)
-    caixa("Caixa do motor - lado 1: flange na cabeceira do forno", "MOTOR", CX0, CX0 + T, CY0, CY1, CZ0, CZ1, chapa=True)
-    caixa("Caixa do motor - lado 2: ponta", "MOTOR", CX1 - T, CX1, CY0, CY1, CZ0, CZ1, chapa=True, corte=True)
-    caixa("Caixa do motor - lado 3: frente (com veneziana)", "MOTOR", CX0, CX1, CY0, CY0 + T, CZ0, CZ1, chapa=True, corte=True)
-    caixa("Caixa do motor - lado 4: tras (furo do eixo d30)", "MOTOR", CX0, CX1, CY1 - T, CY1, CZ0, CZ1, chapa=True, corte=True)
-    caixa("Caixa do motor - tampa removivel", "MOTOR", CX0, CX1, CY0, CY1, CZ1 - T, CZ1, chapa=True, corte=True)
+    caixa("Caixa do motor - fundo (apoio)", "PROTECOES", CX0, CX1, CY0, CY1, CZ0, CZ0 + T, chapa=True)
+    caixa("Caixa do motor - lado 1: flange na cabeceira do forno", "PROTECOES", CX0, CX0 + T, CY0, CY1, CZ0, CZ1, chapa=True)
+    caixa("Caixa do motor - lado 2: ponta", "PROTECOES", CX1 - T, CX1, CY0, CY1, CZ0, CZ1, chapa=True, corte=True)
+    caixa("Caixa do motor - lado 3: frente (com veneziana)", "PROTECOES", CX0, CX1, CY0, CY0 + T, CZ0, CZ1, chapa=True, corte=True)
+    caixa("Caixa do motor - lado 4: tras (furo do eixo d30)", "PROTECOES", CX0, CX1, CY1 - T, CY1, CZ0, CZ1, chapa=True, corte=True)
+    for z in range(int(CZ0) + 30, int(CZ1) - 25, 16):     # veneziana da frente (ar do motor)
+        caixa("Veneziana da caixa do motor (aleta estampada)", "PROTECOES", CX0 + 90, CX1 - 60, CY0 - 3, CY0, z, z + 6, corte=True, vis="3d")
+    caixa("Caixa do motor - tampa removivel", "PROTECOES", CX0, CX1, CY0, CY1, CZ1 - T, CZ1, chapa=True, corte=True)
     # cantoneiras internas (abas dobradas) que unem os lados com porca rebite M5
     for (xa, ya) in ((CX0 + T, CY0 + T), (CX1 - T - 15, CY0 + T), (CX0 + T, CY1 - T - 15), (CX1 - T - 15, CY1 - T - 15)):
-        caixa("Cantoneira interna 15x15 (porca rebite M5)", "MOTOR", xa, xa + 15, ya, ya + 15, CZ0 + T, CZ1 - T, chapa=True, corte=True)
+        caixa("Cantoneira interna 15x15 (porca rebite M5)", "PROTECOES", xa, xa + 15, ya, ya + 15, CZ0 + T, CZ1 - T, chapa=True, corte=True)
     # mao-francesa sob a caixa, ligando ao fundo do forno (a caixa fica em balanco)
-    caixa("Mao-francesa da caixa do motor", "MOTOR", CX0, CX0 + 120, (CY0 + CY1) / 2 - 1, (CY0 + CY1) / 2, CZ0 - 60, CZ0,
+    caixa("Mao-francesa da caixa do motor", "PROTECOES", CX0, CX0 + 120, (CY0 + CY1) / 2 - 1, (CY0 + CY1) / 2, CZ0 - 60, CZ0,
           chapa=True)
-    caixa("Mao-francesa - aba no fundo do forno", "MOTOR", XO - 100, CX0, (CY0 + CY1) / 2 - 20, (CY0 + CY1) / 2 + 20, CZ0 - 61, CZ0 - 60,
+    caixa("Mao-francesa - aba no fundo do forno", "PROTECOES", XO - 100, CX0, (CY0 + CY1) / 2 - 20, (CY0 + CY1) / 2 + 20, CZ0 - 61, CZ0 - 60,
           chapa=True)
 
     # ---------------- entrada de forca ----------------
     # sai pela traseira, longe do motor e das bocas quentes
     cilindro("Prensa-cabo PG21", "COMANDO", "y", -300, 120, 14, YO - 5, YO + 20, 16, corte=True)
-    cilindro("Cabo PP 3 x 6 mm2 (2F+T)", "COMANDO", "y", -300, 120, 8, YO + 20, YO + 320, 12, corte=True)
+    # o cabo PP 3 x 6 mm2 (2F+T) entra pelo prensa-cabo; nao e desenhado (fica na lista de compras)
 
     # ---------------- pes ----------------
     for x in (-XO + 40, XO - 40):
@@ -435,11 +443,13 @@ def montar_fixacao(z_eixo, CX0, CX1, CY0, CY1, CZ0, CZ1, xm, zm, Y_PLACA, xc):
             x1 = s * (X_ESTEIRA + (105 if s == -1 else 70))
             yi, ye = sy * 280, sy * 320
             nm = f"Protecao do mancal {lado} {face}"
-            caixa(f"{nm} - fundo", "ESTEIRA", x0, x1, yi, ye, PZ0, PZ0 + T, chapa=True, corte=True)
-            caixa(f"{nm} - tampa removivel", "ESTEIRA", x0, x1, yi, ye, PZ1 - T, PZ1, chapa=True, corte=True)
-            caixa(f"{nm} - parede interna (furo do eixo d30)", "ESTEIRA", x0, x1, yi, yi + sy * T, PZ0, PZ1, chapa=True, corte=True)
-            caixa(f"{nm} - parede externa", "ESTEIRA", x0, x1, ye - sy * T, ye, PZ0, PZ1, chapa=True, corte=True)
-            caixa(f"{nm} - ponta (veneziana)", "ESTEIRA", x1 - s * T, x1, yi, ye, PZ0, PZ1, chapa=True, corte=True)
+            caixa(f"{nm} - fundo", "PROTECOES", x0, x1, yi, ye, PZ0, PZ0 + T, chapa=True, corte=True)
+            caixa(f"{nm} - tampa removivel", "PROTECOES", x0, x1, yi, ye, PZ1 - T, PZ1, chapa=True, corte=True)
+            caixa(f"{nm} - parede interna (furo do eixo d30)", "PROTECOES", x0, x1, yi, yi + sy * T, PZ0, PZ1, chapa=True, corte=True)
+            caixa(f"{nm} - parede externa", "PROTECOES", x0, x1, ye - sy * T, ye, PZ0, PZ1, chapa=True, corte=True)
+            caixa(f"{nm} - ponta (veneziana)", "PROTECOES", x1 - s * T, x1, yi, ye, PZ0, PZ1, chapa=True, corte=True)
+            for z in (PZ0 + 25, PZ0 + 40, PZ0 + 55):   # veneziana na ponta (ventila o mancal)
+                caixa("Veneziana da protecao do mancal", "PROTECOES", x1, x1 + s * 2.5, sy * 290, sy * 310, z, z + 5, corte=True, vis="3d")
             # tampa: 4 recartilhados (abre a mao para esticar a tela)
             for x in (x0 + s * 12, x1 - s * 12):
                 for y in (yi + sy * 8, ye - sy * 8):
@@ -542,7 +552,7 @@ def montar_fixacao(z_eixo, CX0, CX1, CY0, CY1, CZ0, CZ1, xm, zm, Y_PLACA, xc):
         for z in (140, 230):
             parafuso("Parafuso M6x30 DIN 933 inox A2 + arruela + porca rebite M6",
                      "Flange da caixa do motor no comando (com bucha)", "x", y, z, CX0 + T, 1, "M6h")
-            cilindro("Bucha espacadora inox d10 x 20", "MOTOR", "x", y, z, 5, xc, CX0, 10)
+            cilindro("Bucha espacadora inox d10 x 20", "PROTECOES", "x", y, z, 5, xc, CX0, 10)
     fixador(P_M5_ESC, "Caixa do motor: lado 1 nas cantoneiras (escareado)", 4)
     for sy, yy, peca in ((-1, CY0, "Caixa do motor: lado 3 (frente) nas cantoneiras"),
                          (1, CY1, "Caixa do motor: lado 4 (tras) nas cantoneiras")):
@@ -567,11 +577,11 @@ def montar_fixacao(z_eixo, CX0, CX1, CY0, CY1, CZ0, CZ1, xm, zm, Y_PLACA, xc):
     for x in (XO - 80, XO - 30):
         parafuso(P_M6_PORCA, "Mao-francesa no fundo do forno", "z", x, (CY0 + CY1) / 2, CZ0 - 61, -1, "M6h")
     fixador(P_M6_PORCA, "Mao-francesa no fundo da caixa do motor", 2)
-    # motor: redutor na placa (furacao NEMA 23, 47,14 mm, rosca M5 no redutor)
-    for dx in (-23.57, 23.57):
-        for dz in (-23.57, 23.57):
-            parafuso("Parafuso M5x12 DIN 912 inox A2 + arruela de pressao", "Redutor planetario na placa do motor",
-                     "y", xm + dx, zm + dz, Y_PLACA, 1, "M5c")
+    # motor: redutor na placa (NEMA 17: furacao de 31 mm, rosca M4 no redutor)
+    for dx in (-15.5, 15.5):
+        for dz in (-15.5, 15.5):
+            parafuso("Parafuso M4x10 DIN 912 inox A2 + arruela de pressao (rosca do redutor NEMA 17; conferir furacao)",
+                     "Redutor planetario na placa do motor", "y", xm + dx, zm + dz, Y_PLACA, 1, "M4c")
     # placa do motor no fundo da caixa (rasgos: tensiona a correia)
     for dx in (-35, 35):
         for y in (Y_PLACA - 15, Y_PLACA - 50):
@@ -583,7 +593,6 @@ def montar_fixacao(z_eixo, CX0, CX1, CY0, CY1, CZ0, CZ1, xm, zm, Y_PLACA, xc):
     fixador(P_M6_PORCA, "Pes regulaveis (flange de 4 furos) no fundo", 16)
 
     # ---------- itens que vem com o componente (furo nao aceita M5/M6) ----------
-    fixador("M4x10 (vem com o redutor) - motor NEMA 23 no redutor", "Motor de passo", 4)
     fixador("M4x10 inox + porca (furo do SSR-40DA e de 4,5 mm)", "SSR no dissipador", 4)
     fixador("M4x35 inox + porca (furo do ventilador 120 mm e de 4,3 mm)", "Ventilador do comando", 4)
     fixador("M3x8 inox + espacador M3x10 (furos da placa da tela 7 pol.)", "Tela touch na moldura", 4)
@@ -958,6 +967,7 @@ CAM2D = OrderedDict([
     ("EIXOS", (6, "CONTINUOUS", "#a03ca0", 1.0)),
     ("MOTOR", (5, "CONTINUOUS", "#203a8a", 1.0)),
     ("COMANDO", (7, "CONTINUOUS", "#202020", 1.0)),
+    ("PROTECOES", (9, "CONTINUOUS", "#303030", 1.2)),
     ("BANDEJAS", (9, "CONTINUOUS", "#606060", 0.8)),
     ("PORTAS", (9, "CONTINUOUS", "#404040", 1.0)),
     ("PES", (250, "CONTINUOUS", "#000000", 1.0)),
@@ -1129,7 +1139,7 @@ def isometrica(filtro, caminho_svg, caminho_png, titulo, vista=(1.0, -1.25, 0.85
         if p["vis"] == "2d" or not filtro(p):
             continue
         V, F = poliedro(p)
-        rgb = np.array(CAMADAS[p["camada"]][1])
+        rgb = np.array(p.get("_cor") or CAMADAS[p["camada"]][1])
         for fc in F:
             pts = V[fc]
             n = normal(pts)
@@ -1181,7 +1191,7 @@ def render_zbuffer(filtro, caminho_png, titulo, vista=(1.0, -1.25, 0.85), largur
         if p["vis"] == "2d" or not filtro(p):
             continue
         V, F = poliedro(p)
-        rgb = np.array(CAMADAS[p["camada"]][1])
+        rgb = np.array(p.get("_cor") or CAMADAS[p["camada"]][1])
         for fc in F:
             pts = V[fc]
             n = normal(pts)
@@ -1374,7 +1384,7 @@ if __name__ == "__main__":
     render_zbuffer(lambda p: not p["corte"], os.path.join(SAIDA, "forno_v1_3D_interior.png"),
                    "WAY-MIO v1 - INTERIOR (SEM CARCACA, ISOLAMENTO E TETO)")
     def perto_tracao(p):
-        if p["corte"] or p["camada"] not in ("ESTEIRA", "EIXOS", "MOTOR"):
+        if p["corte"] or p["camada"] not in ("ESTEIRA", "EIXOS", "MOTOR", "PROTECOES"):
             return False
         V, _ = poliedro(p)
         return V[:, 0].min() > X_ESTEIRA - 90
